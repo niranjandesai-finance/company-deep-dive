@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Company Deep Dive — Live Equity Research Report Generator</title>
-<meta name="description" content="Type any ticker — global or Indian — and watch a live equity research report build section by section: business overview, financial trends, DCF valuation, risk flags, and a rule-based analyst summary." />
+<title>Company Deep Dive · Live Equity Research Report Generator</title>
+<meta name="description" content="Type any ticker · global or Indian · and watch a live equity research report build section by section: business overview, financial trends, DCF valuation, risk flags, and a rule-based analyst summary." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 70 L40 40 L55 55 L80 25' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -16,11 +17,11 @@
     <span class="dot" aria-hidden="true"></span>
     <div>
       <h1>Company Deep Dive</h1>
-      <div class="sub">Live equity research report generator — any ticker, not hardcoded</div>
+      <div class="sub">Financials, valuation and risk for a listed company</div>
     </div>
   </div>
   <div class="header-links">
-    <a href="https://nnd1106.github.io/" target="_blank" rel="noopener">← Portfolio</a>
+    <a href="/" target="_blank" rel="noopener">← Portfolio</a>
     <a href="https://github.com/Nnd1106/company-deep-dive" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -29,7 +30,7 @@
 
   <div class="search-shell">
     <div class="search-row">
-      <input type="text" id="ticker-input" class="ticker-input" placeholder="Enter a ticker — e.g. AAPL, MSFT, INFY.NS, RELIANCE.NS, TSCO.LON" autocomplete="off" spellcheck="false" />
+      <input type="text" id="ticker-input" aria-label="Company ticker" class="ticker-input" placeholder="Enter a ticker such as INFY.NS" autocomplete="off" spellcheck="false" />
       <button class="btn primary" id="generate-btn">Generate report</button>
     </div>
     <div class="preset-row">
@@ -40,12 +41,12 @@
       <button class="preset-btn" data-ticker="TCS.NS">TCS.NS</button>
       <button class="preset-btn" data-ticker="RELIANCE.NS">RELIANCE.NS</button>
     </div>
-    <p class="search-hint">Works for global and Indian (NSE/.NS) tickers. Data via Alpha Vantage's free tier — see setup below if you haven't added a key yet.</p>
+    <p class="search-hint">Use a global ticker or add .NS for an Indian listing. Connect your Alpha Vantage key before running the report.</p>
   </div>
 
   <div class="setup-card" id="setup-card">
     <div class="card">
-      <p class="section-label" style="margin-bottom:10px;">Free data setup (one-time, ~20 seconds, no card)</p>
+      <p class="section-label" style="margin-bottom:10px;">Connect Alpha Vantage</p>
       <p>
         This report is powered entirely by <strong style="color:var(--text-primary)">Alpha Vantage's free API</strong> —
         no billing, no card, ever. Grab a free key, paste it below, and it's saved only in your browser's local storage
@@ -53,9 +54,9 @@
         uses 5, so you get roughly 5 report generations per day per key.
       </p>
       <div class="key-row">
-        <input type="text" id="api-key-input" class="text-input" placeholder="Paste your Alpha Vantage API key here" autocomplete="off" spellcheck="false" />
+        <input type="password" id="api-key-input" aria-label="Alpha Vantage API key" class="text-input" placeholder="Paste your Alpha Vantage API key here" autocomplete="off" spellcheck="false" />
         <button class="btn primary" id="save-key-btn">Save key</button>
-        <a class="btn" href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Get free key ↗</a>
+        <a class="btn" href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Get free key →</a>
       </div>
       <div class="key-status" id="key-status"><span class="live-dot"></span><span id="key-status-text">No key saved yet.</span></div>
     </div>
@@ -126,7 +127,7 @@
         <p class="data-note" id="sector-bench-note"></p>
       </div>
       <div class="card">
-        <div class="section-label" style="margin-bottom:14px;"><span>DCF — Intrinsic Value (adjustable assumptions)</span></div>
+        <div class="section-label" style="margin-bottom:14px;"><span>DCF · Intrinsic Value (adjustable assumptions)</span></div>
         <div class="assumption-grid">
           <div>
             <div class="control-group">
@@ -189,7 +190,7 @@
       <div class="section-label"><span>Analyst-Style Summary</span><span class="building-tag" id="tag-narrative">building…</span></div>
       <div class="card">
         <div class="narrative-text" id="narrative-text">—</div>
-        <div class="disclaimer"><strong>Illustrative view, not investment advice.</strong> Every figure above is computed directly from free-tier data and the assumptions you set — nothing here is a recommendation to buy or sell.</div>
+        <div class="disclaimer"><strong>Illustrative view, not investment advice.</strong> Every figure above is computed directly from free-tier data and the assumptions you set · nothing here is a recommendation to buy or sell.</div>
       </div>
     </section>
 
@@ -198,7 +199,7 @@
 </main>
 
 <footer class="footer-note">
-  <span>&copy; 2026 Niranjan Desai. Built with vanilla HTML/CSS/JS + Chart.js — no frameworks, no backend. Data: Alpha Vantage free tier.</span>
+  <span>&copy; 2026 Niranjan Desai. Built with vanilla HTML/CSS/JS + Chart.js · no frameworks, no backend. Data: Alpha Vantage free tier.</span>
   <span class="footer-links">
     <a href="https://github.com/Nnd1106" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:mr.niranjandesai@gmail.com">Email</a>
@@ -215,5 +216,6 @@
 <script src="assets/js/narrative.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="chart-access.js"></script>
 </body>
 </html>

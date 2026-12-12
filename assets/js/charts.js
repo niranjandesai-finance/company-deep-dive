@@ -8,11 +8,11 @@ const ChartsModule = (() => {
   const charts = {};
 
   const TOOLTIP_THEME = {
-    backgroundColor: '#0d1119', borderColor: '#1f2937', borderWidth: 1,
-    titleColor: '#e6edf7', bodyColor: '#9fb0c3',
+    backgroundColor: '#ffffff', borderColor: '#1f2937', borderWidth: 1,
+    titleColor: '#192e30', bodyColor: '#425557',
   };
-  const AXIS_TICK = { color: '#6b7a8f', font: { size: 10 } };
-  const AXIS_GRID = { color: 'rgba(255,255,255,0.06)' };
+  const AXIS_TICK = { color: '#556568', font: { size: 12 } };
+  const AXIS_GRID = { color: 'rgba(39,64,59,0.06)' };
 
   function destroy(id) {
     if (charts[id]) { charts[id].destroy(); delete charts[id]; }
@@ -36,7 +36,7 @@ const ChartsModule = (() => {
             label: 'Revenue',
             data: trend.map((t) => t.revenue),
             backgroundColor: 'rgba(57, 135, 229, 0.55)',
-            borderColor: '#3987e5',
+            borderColor: '#225db4',
             borderWidth: 1,
             borderRadius: 3,
             yAxisID: 'y',
@@ -46,8 +46,8 @@ const ChartsModule = (() => {
             type: 'line',
             label: 'Net margin',
             data: trend.map((t) => t.netMargin === null ? null : t.netMargin * 100),
-            borderColor: '#ffb020',
-            backgroundColor: '#ffb020',
+            borderColor: '#874900',
+            backgroundColor: '#874900',
             borderWidth: 2,
             pointRadius: 3,
             tension: 0.25,
@@ -59,8 +59,8 @@ const ChartsModule = (() => {
             type: 'line',
             label: 'Net income',
             data: trend.map((t) => t.netIncome),
-            borderColor: '#ff2ec4',
-            backgroundColor: '#ff2ec4',
+            borderColor: '#884634',
+            backgroundColor: '#884634',
             borderWidth: 2,
             borderDash: [5, 4],
             pointRadius: 3,
@@ -77,7 +77,7 @@ const ChartsModule = (() => {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { labels: { color: '#9fb0c3', font: { size: 11 }, usePointStyle: true } },
+          legend: { labels: { color: '#425557', font: { size: 12 }, usePointStyle: true } },
           tooltip: {
             ...TOOLTIP_THEME,
             callbacks: {
@@ -93,13 +93,13 @@ const ChartsModule = (() => {
           y: {
             ticks: { ...AXIS_TICK, callback: (v) => fmtCompactCurrency(v, currency) },
             grid: AXIS_GRID,
-            title: { display: true, text: `Revenue / net income (${currency})`, color: '#6b7a8f', font: { size: 10 } },
+            title: { display: true, text: `Revenue / net income (${currency})`, color: '#556568', font: { size: 12 } },
           },
           y1: {
             position: 'right',
             ticks: { ...AXIS_TICK, callback: (v) => v + '%' },
             grid: { display: false },
-            title: { display: true, text: 'Net margin', color: '#6b7a8f', font: { size: 10 } },
+            title: { display: true, text: 'Net margin', color: '#556568', font: { size: 12 } },
           },
         },
       },
@@ -117,7 +117,7 @@ const ChartsModule = (() => {
     const closes = window.map((d) => d.close);
 
     const pointColors = labels.map((d) => {
-      if (drawdown && (d === drawdown.peakDate || d === drawdown.troughDate)) return '#ff2ec4';
+      if (drawdown && (d === drawdown.peakDate || d === drawdown.troughDate)) return '#884634';
       return 'transparent';
     });
     const pointRadii = labels.map((d) => (drawdown && (d === drawdown.peakDate || d === drawdown.troughDate)) ? 5 : 0);
@@ -129,8 +129,8 @@ const ChartsModule = (() => {
         datasets: [{
           label: 'Close',
           data: closes,
-          borderColor: '#00f0ff',
-          backgroundColor: 'rgba(0, 240, 255, 0.08)',
+          borderColor: '#225db4',
+          backgroundColor: 'rgba(34,93,180, 0.08)',
           fill: true,
           borderWidth: 1.5,
           pointRadius: pointRadii,

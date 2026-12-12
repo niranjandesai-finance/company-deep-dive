@@ -1,28 +1,22 @@
-/* ---------------------------------------------------------------------
- * style.css — dark finance-terminal theme, matching the sibling
- * risk-command-center / valuation-command-center / market-simulator
- * projects. Adds report-specific pieces: the ticker search bar, the
- * API-key setup card, and the section-by-section reveal animation that
- * gives the "analyst building a note live" effect.
- * ------------------------------------------------------------------- */
+/* Screen components. Shared typography and navigation are in workspace.css. */
 
 :root {
-  color-scheme: dark;
-  --page-bg: #05070b;
-  --surface-1: #0b0e15;
-  --surface-2: #0f131c;
-  --surface-3: #131826;
-  --border: rgba(0, 240, 255, 0.14);
-  --border-soft: rgba(255, 255, 255, 0.08);
-  --text-primary: #e6edf7;
-  --text-secondary: #9fb0c3;
-  --text-muted: #6b7a8f;
-  --accent-cyan: #00f0ff;
-  --accent-magenta: #ff2ec4;
-  --accent-amber: #ffb020;
-  --up: #0ca30c;
-  --down: #e34948;
-  --focus-ring: rgba(0, 240, 255, 0.55);
+  color-scheme: light;
+  --page-bg: #f6f6f1;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #eff3f0;
+  --border: rgba(32,76,67, 0.14);
+  --border-soft: rgba(39,64,59,0.08);
+  --text-primary: #192e30;
+  --text-secondary: #425557;
+  --text-muted: #556568;
+  --accent-cyan: #204c43;
+  --accent-magenta: #884634;
+  --accent-amber: #874900;
+  --up: #00653a;
+  --down: #ae253a;
+  --focus-ring: rgba(32,76,67, 0.55);
   --font: -apple-system, "Segoe UI", system-ui, sans-serif;
   --mono: "SFMono-Regular", "Consolas", "Cascadia Mono", "Liberation Mono", monospace;
 }
@@ -40,13 +34,13 @@ html, body {
 
 body {
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(0, 240, 255, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 10%, rgba(255, 46, 196, 0.05), transparent 40%);
+    radial-gradient(circle at 15% 0%, rgba(32,76,67, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(151,77,50, 0.05), transparent 40%);
   background-attachment: fixed;
 }
 
 a { color: var(--accent-cyan); }
-::selection { background: rgba(0, 240, 255, 0.25); }
+::selection { background: rgba(32,76,67, 0.25); }
 
 .skip-link {
   position: absolute; left: -999px; top: 0;
@@ -70,7 +64,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   gap: 16px;
   padding: 14px 24px;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent);
+  background: linear-gradient(180deg, rgba(32,76,67, 0.05), transparent);
   flex-wrap: wrap;
 }
 
@@ -79,7 +73,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .brand .dot {
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--accent-cyan);
-  box-shadow: 0 0 8px 2px rgba(0, 240, 255, 0.7);
+
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -93,7 +87,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   margin: 0; font-weight: 700; color: var(--text-primary);
 }
 
-.brand .sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; }
+.brand .sub { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
 
 .header-links { display: flex; gap: 14px; font-size: 12px; }
 .header-links a { color: var(--text-muted); text-decoration: none; }
@@ -137,24 +131,24 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
 .btn.primary {
-  background: rgba(0, 240, 255, 0.12);
+  background: rgba(32,76,67, 0.12);
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
   font-weight: 600;
 }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn.small { padding: 6px 12px; font-size: 11px; border-radius: 6px; }
+.btn.small { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
 
 .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .preset-btn {
-  font-size: 11px; padding: 5px 10px;
+  font-size: 12px; padding: 5px 10px;
   background: var(--surface-3); border: 1px solid var(--border-soft);
   color: var(--text-muted); border-radius: 5px; cursor: pointer;
   font-family: var(--mono);
 }
 .preset-btn:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
 
-.search-hint { font-size: 11px; color: var(--text-muted); margin-top: 10px; }
+.search-hint { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
 
 /* ---------- API key setup card ---------- */
 
@@ -172,9 +166,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   color: var(--text-primary); padding: 10px 12px; border-radius: 6px;
   font-size: 12px; font-family: var(--mono);
 }
-.key-status { font-size: 11px; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.key-status { font-size: 12px; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
 .key-status .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
-.key-status.saved .live-dot { background: var(--up); box-shadow: 0 0 6px 1px rgba(12,163,12,0.7); }
+.key-status.saved .live-dot { background: var(--up);  }
 
 /* ---------- Status / loading ---------- */
 
@@ -211,7 +205,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--accent-cyan);
@@ -221,11 +215,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   content: '';
   width: 6px; height: 6px;
   background: var(--accent-cyan);
-  box-shadow: 0 0 6px 1px var(--accent-cyan);
+
   border-radius: 1px;
 }
 .section-label .building-tag {
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--accent-amber);
   border: 1px solid rgba(255, 176, 32, 0.4);
   padding: 1px 6px;
@@ -271,7 +265,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   overflow: hidden;
 }
 .kpi-tile { background: var(--surface-3); padding: 12px 14px; }
-.kpi-tile .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 4px; }
+.kpi-tile .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 4px; }
 .kpi-tile .kpi-value { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--text-primary); }
 
 /* ---------- Stat grids ---------- */
@@ -288,13 +282,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   border-radius: 6px;
   padding: 12px 14px;
 }
-.stat-box .stat-label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 6px; }
+.stat-box .stat-label { font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 6px; }
 .stat-box .stat-value { font-family: var(--mono); font-size: 19px; font-weight: 700; color: var(--text-primary); }
 .stat-box .stat-value.na { color: var(--text-muted); font-size: 13px; font-weight: 500; font-style: italic; }
-.stat-box .stat-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.stat-box .stat-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
 
 .badge {
-  display: inline-block; font-size: 10px; letter-spacing: 0.06em;
+  display: inline-block; font-size: 12px; letter-spacing: 0.06em;
   padding: 2px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase;
   border: 1px solid currentColor;
 }
@@ -304,7 +298,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 /* ---------- DCF assumption sliders ---------- */
 
 .control-group { margin-bottom: 16px; }
-.control-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 7px; }
+.control-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 7px; }
 .control-label .value { font-family: var(--mono); color: var(--accent-cyan); font-weight: 600; }
 
 input[type="range"] {
@@ -314,7 +308,7 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
   background: var(--surface-1); border: 2px solid var(--accent-cyan);
-  box-shadow: 0 0 8px 1px rgba(0, 240, 255, 0.6); cursor: pointer; margin-top: -6px;
+   cursor: pointer; margin-top: -6px;
 }
 input[type="range"]::-moz-range-thumb {
   width: 16px; height: 16px; border-radius: 50%;
@@ -329,7 +323,7 @@ input[type="range"]::-moz-range-thumb {
   background: var(--surface-3); border: 1px solid var(--border-soft);
   border-radius: 6px; padding: 14px 18px; margin-top: 16px; flex-wrap: wrap; gap: 10px;
 }
-.dcf-result .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.dcf-result .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .dcf-result .value { font-family: var(--mono); font-size: 22px; font-weight: 700; }
 .dcf-result .delta { font-family: var(--mono); font-size: 13px; }
 
@@ -345,7 +339,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 6px;
   background: rgba(255, 176, 32, 0.06);
   color: var(--accent-amber);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 .disclaimer strong { text-transform: uppercase; letter-spacing: 0.06em; }
@@ -359,26 +353,26 @@ input[type="range"]::-moz-range-thumb {
 .na-inline { color: var(--text-muted); font-style: italic; }
 
 .data-note {
-  font-size: 10.5px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;
+  font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;
 }
 
 #trend-table-wrap { overflow-x: auto; }
 
 table.data-table {
-  width: 100%; min-width: 480px; border-collapse: collapse; font-size: 11.5px; font-family: var(--mono); margin-top: 12px;
+  width: 100%; min-width: 480px; border-collapse: collapse; font-size: 12px; font-family: var(--mono); margin-top: 12px;
 }
 table.data-table th, table.data-table td {
   text-align: right; padding: 7px 9px; border-bottom: 1px solid var(--border-soft); color: var(--text-secondary);
 }
 table.data-table th:first-child, table.data-table td:first-child { text-align: left; color: var(--text-primary); }
-table.data-table th { color: var(--text-muted); text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.06em; }
+table.data-table th { color: var(--text-muted); text-transform: uppercase; font-size: 12px; letter-spacing: 0.06em; }
 
 /* ---------- Footer ---------- */
 
 .footer-note {
   padding: 20px 24px 36px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   border-top: 1px solid var(--border-soft);
   margin-top: 12px;
